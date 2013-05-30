@@ -1,8 +1,8 @@
 # Setting up your git account
 
-In this quick reference guide we suppose that you already have a GitHub account and an initial understanding on how git works. This is intended as a "quick reference" so the commands are not extensively described.
+In this quick reference guide we suppose that you already have a GitHub account (we'll call it _johndoe_ here) and an initial understanding on how git works. This is intended as a "quick reference" so the commands are not extensively described.
 
-Start by setting up your account:
+Start by setting up your GitHub account in your PC:
 
 `git config --global user.name "John Doe"`
 
