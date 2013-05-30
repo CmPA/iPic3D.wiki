@@ -46,13 +46,11 @@ Check again our remote connections:
 
 `git remote -v`
 
-![Adding upstream to iPic3D](http://s3.postimg.org/sn3c134wj/githubsetup_upstream.png)
+![Adding upstream to iPic3D](http://s22.postimg.org/ruoml4bzl/githubsetup_upstream.png)
 
 # Download the latest version
 
 Before making new modifications to your code, remember regularly downloading the latest version of the CmPA/iPic3D code. This process is called _fetching_.
-
-![GitHub Workflow](http://s13.postimg.org/d37clnjmf/githubsetup_1.png)
 
 In the iPic3D directory in your PC fetch the latest version using the command:
 
@@ -64,7 +62,7 @@ Now merge the new branch to your master branch:
 
 `git merge upstream/master`
 
-![Merging upstream](http://s23.postimg.org/5x50tt397/githubsetup_upstreammerge.png)
+![Merging upstream](http://s21.postimg.org/lm7flwmuf/githubsetup_upstreammerge.png)
 
 # Modifying the code
 
@@ -134,7 +132,7 @@ You could also first merge the newfeature branch with the master branch and then
 
 `git push origin master`
 
-![Merging newfeature](http://s4.postimg.org/64f9mvfr1/githubsetup_newfeaturemerge.png)
+![Merging newfeature](http://s23.postimg.org/cu493g5vf/githubsetup_newfeaturemerge.png)
 
 Now go to the your web repository johndoe/iPic3D. Change to the correct branch (newfeature or master) and then click on the _Pull request_ button.
 
@@ -142,4 +140,4 @@ The request is now in the hands of the manager of the CmPA/iPic3D repository. He
 
 The _Pull request_ is added to the _Issues_ list in the CmPA/iPic3D repository. While the request is still open you can _push_ modifications of your code from your PC to your johndoe/iPic3D account, and these modifications will be added automatically to the _Pull request_.
 
-![Pull request on iPic3D](http://s18.postimg.org/53ior736h/githubsetup_pullreq.png)
+![Pull request on iPic3D](http://s10.postimg.org/5oaat55ll/githubsetup_pullreq.png)
