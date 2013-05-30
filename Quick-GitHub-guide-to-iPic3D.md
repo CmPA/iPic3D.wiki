@@ -42,7 +42,7 @@ To keep up to date with the latest modifications done by other developers, you m
 
 `git remote add --track master upstream`
 
-Check again our remote connections:
+Check again the remote connections:
 
 `git remote -v`
 
