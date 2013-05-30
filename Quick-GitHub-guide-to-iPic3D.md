@@ -1,0 +1,131 @@
+# Setting up your git account
+
+In this quick reference guide we suppose that you already have a GitHub account and an initial understanding on how git works. This is intended as a "quick reference" so the commands are not extensively described.
+
+Start by setting up your account:
+
+`git config --global user.name "John Doe"`
+
+`git config --global user.email "johndoe@ggmail.com`
+
+# Forking
+
+The main iPic3D repository is owned by the CmPA organization. Developers only have read access to this repository. To make modifications to the code you have to follow the instructions in this page.
+
+**Forking**: creating a copy of the CmPA/iPic3D repository in your account: johndoe/iPic3D
+
+To fork, go to the [CmPA/iPic3D repository](https://github.com/CmPA/iPic3D) and click on the "Fork" button at the top right of the web page. You'll end up with a personal copy of the repository in your own GitHub Account.
+
+# Cloning
+
+Downloading the repository to your PC:
+
+`git clone https://github.com/johndoe/iPic3D`
+
+This process creates a connection between your PC and your GitHub repository. By default the connection is called _origin_.
+
+To verify, the following command will list all your connections with _remote_ repositories:
+
+`git remote -v`
+
+The main branch of the repository is called _master_. You can verify using the command:
+
+`git branch -a`
+
+# Set up the upstream
+
+To keep up to date with the latest modifications done by other developers, you must also create a connection between your PC repository and the CmPA/iPic3D repository (upstream):
+
+`git remote add --track master upstream`
+
+Check again our remote connections:
+
+`git remote -v`
+
+# Download the latest version
+
+Before making new modifications to your code, remember regularly downloading the latest version of the CmPA/iPic3D code. This process is called _fetching_.
+
+In the iPic3D directory in your PC fetch the latest version using the command:
+
+`git fetch upstream`
+
+This will create a local branch called _upstream/master_.
+
+Now merge the new branch to your master branch:
+
+`git merge upstream/master`
+
+# Modifying the code
+
+Now is the time to make all the modifications you wanted to.
+
+Remember that it's a good idea to use the _master_ branch only to fetch the CmPA/iPic3D modifications and merge.
+
+Create a new branch for each major feature that you want to add to the code:
+
+`git branch newfeature`
+
+Switch to the new branch:
+
+`git checkout newfeature`
+
+Now you can make all the modifications.
+
+Remember that you're working in your local repository. You can commit as often as you like to this repository. In the next section we'll see how to clean the mess that developers create when doing commits. Don't worry about it right now.
+
+# Doing commits
+Remember that you can [configure your favorite text editor to work with git](http://stackoverflow.com/questions/2596805/how-do-i-make-git-use-the-editor-of-my-choice-for-commits).
+
+To create a commit in you local repository use:
+
+`git commit`
+
+Please, in the editor use the first line as a title and int the lines bellow add a description of the modifications made, as clear and complete as possible. Remember that you can also use the # symbol to point to specific commits using the `username/repository@commitHash` markdown feature.
+
+# Cleaning the commits
+
+Before uploading your code to GitHub remember to:
+
+1. Download the latest version from the upstream (CmPA/iPic3D) repository.
+2. Merge the latest modifications.
+3. Cleaning your commits.
+
+This last point is accomplished by using the _rebase_ command.
+
+First check your log to identify the commits that you have made:
+
+`git log`  or `git log -ptretty=oneline`
+
+Sometimes people make commits that don't work 100%. If you want to edit, squash, remove, modify the last 3 commits of your local version before uploading the code to GitHub, use the command:
+
+`git rebase -i HEAD~3`
+
+This will launch an interactive session using your text editor.
+
+Detailed instructions on how to clean your commits are given in the following web page:
+[Git interactive rebase](https://help.github.com/articles/interactive-rebase)
+
+WARNING: Do not rebase any commit downloaded from the CmPA/iPic3D page. Only rebase your own commits.
+
+# Make a pull request
+
+Once your commit history is up to date you can now ask for your modifications to be included in the main repository.
+
+Push (upload) your development branch into your GitHub repository:
+
+`git push origin newfeature`
+
+You could also first merge the newfeature branch with the master branch and then upload the master to GitHub:
+
+`git checkout master`
+
+`git merge newfeature`
+
+`git push origin master`
+
+Now go to the your web repository johndoe/iPic3D. Change to the correct branch (newfeature or master) and then click on the _Pull request_ button.
+
+The request is now in the hands of the manager of the CmPA/iPic3D repository. He/She may accept your new features, comment, ask for modifications or refuse your request.
+
+The _Pull request_ is added to the _Issues_ list in the CmPA/iPic3D repository. While the request is still open you can _push_ modifications of your code from your PC to your johndoe/iPic3D account, and these modifications will be added automatically to the _Pull request_.
