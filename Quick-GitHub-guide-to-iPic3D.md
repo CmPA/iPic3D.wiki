@@ -46,6 +46,8 @@ Check again our remote connections:
 
 Before making new modifications to your code, remember regularly downloading the latest version of the CmPA/iPic3D code. This process is called _fetching_.
 
+![GitHub Workflow](http://postimg.org/image/kj6m7g7bn/)
+
 In the iPic3D directory in your PC fetch the latest version using the command:
 
 `git fetch upstream`
