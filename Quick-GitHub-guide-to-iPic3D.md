@@ -89,7 +89,7 @@ To create a commit in you local repository use:
 
 `git commit`
 
-Please, in the editor use the first line as a title and int the lines bellow add a description of the modifications made, as clear and complete as possible. Remember that you can also use the # symbol to point to specific commits using the `username/repository@commitHash` markdown feature.
+In the editor use the first line for the title and the following lines for the description of the modifications made. Be as clear and detailed as possible. Remember that you can also use the # symbol to point to specific issues or you can point to a given commit using the `username/repository@commitHash` markdown feature.
 
 # Cleaning the commits
 
