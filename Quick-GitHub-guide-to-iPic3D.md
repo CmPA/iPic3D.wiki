@@ -14,6 +14,8 @@ The main iPic3D repository is owned by the CmPA organization. Developers only ha
 
 **Forking**: creating a copy of the CmPA/iPic3D repository in your account: johndoe/iPic3D
 
+![Forking iPic3D](http://s24.postimg.org/6gcery7d1/githubsetup_fork.png)
+
 To fork, go to the [CmPA/iPic3D repository](https://github.com/CmPA/iPic3D) and click on the "Fork" button at the top right of the web page. You'll end up with a personal copy of the repository in your own GitHub Account.
 
 # Cloning
@@ -23,6 +25,8 @@ Downloading the repository to your PC:
 `git clone https://github.com/johndoe/iPic3D`
 
 This process creates a connection between your PC and your GitHub repository. By default the connection is called _origin_.
+
+![Cloning iPic3D](http://s7.postimg.org/50q1e9gh7/githubsetup_origin.png)
 
 To verify, the following command will list all your connections with _remote_ repositories:
 
@@ -42,6 +46,8 @@ Check again our remote connections:
 
 `git remote -v`
 
+![Adding upstream to iPic3D](http://s3.postimg.org/sn3c134wj/githubsetup_upstream.png)
+
 # Download the latest version
 
 Before making new modifications to your code, remember regularly downloading the latest version of the CmPA/iPic3D code. This process is called _fetching_.
@@ -57,6 +63,8 @@ This will create a local branch called _upstream/master_.
 Now merge the new branch to your master branch:
 
 `git merge upstream/master`
+
+![Merging upstream](http://s23.postimg.org/5x50tt397/githubsetup_upstreammerge.png)
 
 # Modifying the code
 
@@ -126,8 +134,12 @@ You could also first merge the newfeature branch with the master branch and then
 
 `git push origin master`
 
+![Merging newfeature](http://s4.postimg.org/64f9mvfr1/githubsetup_newfeaturemerge.png)
+
 Now go to the your web repository johndoe/iPic3D. Change to the correct branch (newfeature or master) and then click on the _Pull request_ button.
 
 The request is now in the hands of the manager of the CmPA/iPic3D repository. He/She may accept your new features, comment, ask for modifications or refuse your request.
 
 The _Pull request_ is added to the _Issues_ list in the CmPA/iPic3D repository. While the request is still open you can _push_ modifications of your code from your PC to your johndoe/iPic3D account, and these modifications will be added automatically to the _Pull request_.
+
+![Pull request on iPic3D](http://s18.postimg.org/53ior736h/githubsetup_pullreq.png)
