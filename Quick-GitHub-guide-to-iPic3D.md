@@ -83,7 +83,7 @@ Now you can make all the modifications.
 Remember that you're working in your local repository. You can commit as often as you like to this repository. In the next section we'll see how to clean the mess that developers create when doing commits. Don't worry about it right now.
 
 # Doing commits
-Remember that you can [configure your favorite text editor to work with git](http://stackoverflow.com/questions/2596805/how-do-i-make-git-use-the-editor-of-my-choice-for-commits).
+Remember that you can [configure your favorite text editor to work with git (here is an example for Meld)](http://vpalos.com/1370/visualizing-git-diffs-in-meld/).
 
 To create a commit in you local repository use:
 
