@@ -40,7 +40,7 @@ The main branch of the repository is called _master_. You can verify using the c
 
 To keep up to date with the latest modifications done by other developers, you must also create a connection between your PC repository and the CmPA/iPic3D repository (upstream):
 
-`git remote add --track master upstream`
+`git remote add --track master upstream https://github.com/CmPA/iPic3D`
 
 Check again the remote connections:
 
