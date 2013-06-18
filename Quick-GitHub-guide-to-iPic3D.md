@@ -103,7 +103,7 @@ This last point is accomplished by using the _rebase_ command.
 
 First check your log to identify the commits that you have made:
 
-`git log`  or `git log -ptretty=oneline`
+`git log`  or `git log --pretty=oneline`
 
 Sometimes people make commits that don't work 100%. If you want to edit, squash, remove, modify the last 3 commits of your local version before uploading the code to GitHub, use the command:
 
