@@ -6,7 +6,7 @@ Start by setting up your GitHub account in your PC:
 
 `git config --global user.name "John Doe"`
 
-`git config --global user.email "johndoe@ggmail.com`
+`git config --global user.email "johndoe@ggmail.com"`
 
 # Forking
 
