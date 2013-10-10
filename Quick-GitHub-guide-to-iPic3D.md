@@ -40,7 +40,7 @@ The main branch of the repository is called _master_. You can verify using the c
 
 To keep up to date with the latest modifications done by other developers, you must also create a connection between your PC repository and the CmPA/iPic3D repository (upstream):
 
-`git remote add --track master upstream https://github.com/CmPA/iPic3D`
+`git remote add upstream https://github.com/CmPA/iPic3D`
 
 Check again the remote connections:
 
@@ -52,15 +52,43 @@ Check again the remote connections:
 
 Before making new modifications to your code, remember regularly downloading the latest version of the CmPA/iPic3D code. This process is called _fetching_.
 
-In the iPic3D directory in your PC fetch the latest version using the command:
+## Recovering the CmPA repository modifications
+
+To gather information about the latest version of the code from the CmPA repository type:
 
 `git fetch upstream`
 
-This will create a local branch called _upstream/master_.
+This command will update all the information about the _upstream_ remote, including the modifications in each one of the available branches. Note that new local branches may be created and existing ones (like the _master_ branch) can be pointing to a new remote location.
 
-Now merge the new branch to your master branch:
+Always verify the branch configuration using `git branch -a`.
 
-`git merge upstream/master`
+## Access the CmPA branches
+
+Now you can link a local branch to the remote CmPA repository. For example to link the master branch:
+
+`git branch CmPA-master upstram/master`
+
+will create the `CmPA-master` branch in your local directory that will track the CmPA repository. Using the same method you can link other branches together:
+
+`git branch <my-new-local-branch> upstream/<CmPA-branch-to-link-to>`
+
+were `<CmPA-branch-to-link-to>` must be listed after the `git branch -a` command.
+
+## Merging the local branch with your local master branch
+
+Now merge the new branch to your master branch. First change to your master branch:
+
+`git checkout master`
+
+and then perform the merge of the desired branch:
+
+`git merge <my-new-local-branch>`
+
+## Merging the upstream branch directly
+
+You can also directly merge an upstream branch using the command:
+
+`git merge upstream/<upstream-branch>`
 
 ![Merging upstream](http://s21.postimg.org/lm7flwmuf/githubsetup_upstreammerge.png)
 
