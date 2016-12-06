@@ -7,5 +7,5 @@ The notes for the material covered are at:
 https://dl.dropboxusercontent.com/u/12575774/Lapenta-LesHouches.pdf
 
 References on iPic3D:
-# http://www.sciencedirect.com/science/article/pii/S0378475409002444
-# http://www.sciencedirect.com/science/article/pii/S0021999111001860
+http://www.sciencedirect.com/science/article/pii/S0378475409002444
+http://www.sciencedirect.com/science/article/pii/S0021999111001860
