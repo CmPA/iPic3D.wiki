@@ -40,10 +40,62 @@ wget https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.8.11/src/hdf5-1.8.11.
 tar xvf hdf5-1.8.11.tar.bz2
 cd hdf5-1.8.11
 ```
+Make sure to load the MPI module, it will be needed to compile the parallel options:
+
+```shell
+module load mpi
+```
+where `mpi` is the correct module corresponding to your MPI library.
 
 Configure the source code to use the correct options:
 
+```shell
+./configure --prefix=/usr/local/hdf5/1.8.11 --enable-parallel --enable-hl
+make
+sudo make install
+```
+shere `/usr/local/hdf5/1.8.11` is the installation path. This particular path requires root access. If you do not have root access you can still point the library to a path in your home. Make sure that the `lib` and `include` directories have been correctly installed in this path.
 
+Create a new Linux Module for your installation of HDF5.
+
+## Compiling H5hut
+
+Load the HDF5 module and the MPI library:
+
+```shell
+module load hdf5 mpi
+```
+where `hdf5` and `mpi` are the names of the module files in your system.
+
+The source code of H5hut is included in the iPic3D `external` directory. Extract the file:
+
+```shell
+cd ~/Sources
+cp ~/Sources/iPic3D-git/external/H5hut-1.99.12.tar.bz2 .
+tar xvf H5hut-1.99.12.tar.bz2
+cd H5hut-1.99.12
+```
+
+Configure and compile the library. We have observed three possible scenarios for this compilation:
+
+* Case 1: all the libraries are correctly installed and the modules work flawlessly:
+```shell
+./configure --prefix=/usr/local/H5hut/1.99.12 --enable-parallel --enable-large-indices --enable-shared
+make
+sudo make install
+```
+
+* Case 2: the hdf5 files detected by the configuration do not point to the right path. You can force the configuration to look for the correct path using:
+```shell
+./configure --prefix=/usr/local/H5hut/1.99.12 --enable-parallel --enable-large-indices --with-hdf5=/usr/local/hdf5/1.8.11 --enable-shared
+```
+
+* Case 3: the hdf5 files detected are wrong and the configuration does not detect the correct mpi library of gives and error related to the mpi compiler. You can force the configuration to use the correct mpi compilers:
+```shell
+CC=mpiicc CXX=mpiicpc ./configure --prefix=/usr/local/H5hut/1.99.12 --enable-parallel --enable-large-indices --with-hdf5=/usr/local/hdf5/1.8.11 --with-mpi=/path/to/mpi --enable-shared
+```
+
+where all the paths mentioned must point to the correct paths in you system.
 
 # Creating the Linux modules for the compiled libraries
 
