@@ -54,7 +54,7 @@ Configure the source code to use the correct options:
 make
 sudo make install
 ```
-shere `/usr/local/hdf5/1.8.11` is the installation path. This particular path requires root access. If you do not have root access you can still point the library to a path in your home. Make sure that the `lib` and `include` directories have been correctly installed in this path.
+where `/usr/local/hdf5/1.8.11` is the installation path. This particular path requires root access. If you do not have root access you can still point the library to a path in your home. Make sure that the `lib` and `include` directories have been correctly installed in this path.
 
 Create a new Linux Module for your installation of HDF5 as shown in [the section bellow](*Creating-the-Linux modules-for-the-compiled-libraries).
 
