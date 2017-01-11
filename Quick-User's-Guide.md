@@ -9,14 +9,116 @@ To work with iPic3D please be sure to have a clean Linux account to start with. 
 * **Do not install libraries in the system directory:** many Linux distributions, like Debian, CentOS and Ubuntu, allow you to install libraries, e.g. HDF5, from the command line using a simple package manager. For example, in Ubuntu you can type `apt install hdf5` to install HDF5. We strongly encourage you to use these method only for your system packages, and not for the software and libraries that you're going to use for programming. The libraries installed with such method will be pre-compiled with a different set of options than the ones that you need, and they will be place in the system path `/usr/lib` (or similar), which will interfere with the automatic configuration of the code using CMake.
 
 To work with the current version of iPic3D you need to install the following libraries and tools:
-* **HDF5:** This library is used for the I/O in iPic3D. It needs to be compiled using the `--enable-parallel` flag for parallel I/O. A detailed walk through is be [presented bellow](#compiling-the-libraries).
+* **MPI:** Any current version of the MPI parallel library will be fine.
+* **HDF5:** version 1.8.11 or previous. This library is used for the I/O in iPic3D. It needs to be compiled using the `--enable-parallel` flag for parallel I/O. A detailed walk through is be [presented bellow](#compiling-the-libraries).
 * **H5hut:** This library is an interface between iPic3D and parallel HDF5, mainly for the handling of particle input and output. The source code is included in the sources. A walk through its installation is given bellow.
 * **CMake:** version 3 or higher. This is used by iPic3D for the automatic detection of the library paths, and generation of the Makefiles.
+* **git:** is a software management program that allows you to download, keep up to date, and track your modifications of the code.
 
 # Downloading iPic3D
 
+Using git:
+```shell
+mkdir ~/Sources
+cd ~/Sources
+git checkout https://github.com/CmPA/iPic3D iPic3D-git
+```
+
+where `~Sources` is the path where you want to install iPic3D, and `iPic3d-git` is the name that you want to give to the iPic3D directory.
+
 # Compiling the libraries
+
+## Compiling HDF5 1.8.11
+
+For compatibility reasons with the library H5hut, we are forced to use the version 1.8.11 of HDF5 (we are planning to get rid of H5hut in the near future!). Many systems do not propose this library, but it can be installed very easily.
+
+Download HDF5 version 1.8.11 to your home system:
+
+```shell
+cd ~/Sources
+wget https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.8.11/src/hdf5-1.8.11.tar.bz2
+tar xvf hdf5-1.8.11.tar.bz2
+cd hdf5-1.8.11
+```
+
+Configure the source code to use the correct options:
+
+
 
 # Creating the Linux modules for the compiled libraries
 
 # Compiling iPic3D
+
+Load the libraries:
+
+```shell
+module load HDF5 mpi H5hut
+```
+Create a compiling directory:
+
+```shell
+cd ~/Sources/iPic3D-git
+mkdir build
+cd build
+```
+
+Launch the automatic generation of the Makefile:
+```shell
+cmake ..
+```
+
+Enter the GUI to select particular options:
+```shell
+ccmake ..
+```
+
+In the GUI turn ON/OFF options moving up and down with the arrow keys, and switching options with the ENTER key. For example, turn ON the option IPIC_H5HUT_OUTPUT to activate the parallel HDF5 options.
+
+Once all the important options are switched ON, press the key `c` to configure the Makefile. This might list on the top of the screen a new set of variables that need to be setup (i.e. paths). Be sure that the options are correctly filled. Type once again the key `c` and fill the additional options, until the key `g` (generate) is available. This last key will create the Makefile! Exit the GUI pressing the key `e`.
+
+If there are no errors, you can compile the code now:
+```shell
+make clean
+make
+```
+
+This will create the file `iPic3D` in the current directory.
+
+# Common errors and issues during compilation
+
+Whenever you encounter a compilation error, it is a good idea to recompile the code using the following command:
+
+```shell
+make clean
+make VERBOSE=1
+```
+
+This will show the full compilation lines and can point towards an error in the setting of a path or a missing flag.
+
+These are the most commonly encountered errors and issues that we have observed during the compilation of the code:
+
+* Error: Library not compatible, or library path is wrong.
+
+    **Diagnostic**: CMake is not finding the correct library path, it is finding a wrong version or it is finding the system default libraries installed in `/usr/lib`.
+
+    _Solution 1_: Check that you loaded the correct module. Check that the module is correctly configured, using the command `module show`.
+
+    _Solution 2_: Give the good path to CMake. The first path it searches, even before the system paths, is `$CMAKE_PREFIX_PATH`, so include the option in the CMake call using the command:
+```shell
+cmake -DCMAKE_PREFIX_PATH=/my/good/path ..
+```
+
+* Error: SEEK_SET error when using Intel compilers and Intel MPI.
+
+    **Diagnostic:** There is an incompatibility of definitions when using MPI with the Intel Compiler. This error has been documented in the [Intel website](https://software.intel.com/en-us/articles/intel-cluster-toolkit-for-linux-error-when-compiling-c-aps-using-intel-mpi-library-compilation-driver-mpiicpc).
+
+    _Solution_: include the flags `` and `` in the compilation options, wither in the `ccmake` GUI or using the command line:
+```shell
+cmake -DCMAKE_CXX_FLAGS='-DMPICH_IGNORE_CXX_SEEK -DMPICH_SKIP_MPICXX' ..
+```
+
+* Error: the sources compile, but the linking falils.
+
+  **Diagnostic:** there is a library incompatibility or missing path in the system.
+
+  _Solution_: check that you're pointing to the correct paths, and check that your environment variables, including `$LD_LIBRARY_PATH`, are pointing to the correct paths in the system
