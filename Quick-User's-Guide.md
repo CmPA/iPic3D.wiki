@@ -113,7 +113,7 @@ mkdir mymodules/H5hut
 Add this directory to the list of available modules by inserting this line in your `.bashrc`:
 
 ```shell
-echo `module use ~/mymodules' >> ~/.bashrc
+echo 'module use ~/mymodules' >> ~/.bashrc
 ```
 
 Create a file called `~/mymodules/hdf5/1.8.11` to contain the following information for the hdf5 module:
