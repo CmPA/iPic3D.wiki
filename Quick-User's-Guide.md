@@ -90,7 +90,7 @@ sudo make install
 ./configure --prefix=/usr/local/H5hut/1.99.12 --enable-parallel --enable-large-indices --with-hdf5=/usr/local/hdf5/1.8.11 --enable-shared
 ```
 
-* Case 3: the hdf5 files detected are wrong and the configuration does not detect the correct mpi library of gives and error related to the mpi compiler. You can force the configuration to use the correct mpi compilers:
+* Case 3: the hdf5 files detected are wrong and the configuration does not detect the correct mpi library or gives and error related to the mpi compiler. You can force the configuration to use the correct mpi compilers:
 ```shell
 CC=mpiicc CXX=mpiicpc ./configure --prefix=/usr/local/H5hut/1.99.12 --enable-parallel --enable-large-indices --with-hdf5=/usr/local/hdf5/1.8.11 --with-mpi=/path/to/mpi --enable-shared
 ```
