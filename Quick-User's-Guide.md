@@ -56,7 +56,7 @@ sudo make install
 ```
 where `/usr/local/hdf5/1.8.11` is the installation path. This particular path requires root access. If you do not have root access you can still point the library to a path in your home. Make sure that the `lib` and `include` directories have been correctly installed in this path.
 
-Create a new Linux Module for your installation of HDF5 as shown in [the section bellow](*Creating-the-Linux modules-for-the-compiled-libraries).
+Create a new Linux Module for your installation of HDF5 as shown in [the section bellow](#creating-the-linux-modules-for-the-compiled-libraries).
 
 ## Compiling H5hut
 
