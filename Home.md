@@ -1,5 +1,7 @@
 Welcome to the iPic3D wiki!
 
-If you're new to GitHub, here you can find a [quick guide on how to work with iPic3D in GitHub](wiki/Quick-GitHub-guide-to-iPic3D).
+If you're an impatient user, please refer to the [quick user's guide to iPic3D](wiki/Quick-User-Guide).
+
+If you're new to GitHub, and want to contribute to this project, here you can find a [developers guide on how to work with iPic3D in GitHub](wiki/Quick-GitHub-guide-to-iPic3D).
 
 Description of the Particle in cell model given at the [[School in Les Houches]] on May 2016.
