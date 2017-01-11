@@ -10,8 +10,8 @@ To work with iPic3D please be sure to have a clean Linux account to start with. 
 
 To work with the current version of iPic3D you need to install the following libraries and tools:
 * **MPI:** Any current version of the MPI parallel library will be fine.
-* **HDF5:** version 1.8.11 or previous. This library is used for the I/O in iPic3D. It needs to be compiled using the `--enable-parallel` flag for parallel I/O. A detailed walk through is be [presented bellow](#compiling-the-libraries).
-* **H5hut:** This library is an interface between iPic3D and parallel HDF5, mainly for the handling of particle input and output. The source code is included in the sources. A walk through its installation is given bellow.
+* **HDF5:** version 1.8.11 or previous. This library is used for the I/O in iPic3D. It needs to be compiled using the `--enable-parallel` flag for parallel I/O. A detailed walk through is be [presented bellow](#Compiling-HDF5-1.8.11).
+* **H5hut:** This library is an interface between iPic3D and parallel HDF5, mainly for the handling of particle input and output. The source code is included in the sources. A walk through its installation is [given bellow](*Compiling-H5hut).
 * **CMake:** version 3 or higher. This is used by iPic3D for the automatic detection of the library paths, and generation of the Makefiles.
 * **git:** is a software management program that allows you to download, keep up to date, and track your modifications of the code.
 
