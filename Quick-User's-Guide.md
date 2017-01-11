@@ -56,7 +56,7 @@ sudo make install
 ```
 shere `/usr/local/hdf5/1.8.11` is the installation path. This particular path requires root access. If you do not have root access you can still point the library to a path in your home. Make sure that the `lib` and `include` directories have been correctly installed in this path.
 
-Create a new Linux Module for your installation of HDF5.
+Create a new Linux Module for your installation of HDF5 as shown in [the section bellow](*Creating-the-Linux modules-for-the-compiled-libraries).
 
 ## Compiling H5hut
 
@@ -98,6 +98,62 @@ CC=mpiicc CXX=mpiicpc ./configure --prefix=/usr/local/H5hut/1.99.12 --enable-par
 where all the paths mentioned must point to the correct paths in you system.
 
 # Creating the Linux modules for the compiled libraries
+
+If you do not have root access you can create your own Linux Modules in your home directory.
+
+Create a directory:
+
+```shell
+cd ~
+mkdir mymodules
+mkdir mymodules/hdf5
+mkdir mymodules/H5hut
+```
+
+Add this directory to the list of available modules by inserting this line in your `.bashrc`:
+
+```shell
+echo `module use ~/mymodules' >> ~/.bashrc
+```
+
+Create a file called `~/mymodules/hdf5/1.8.11` to contain the following information for the hdf5 module:
+```perl
+#%Module1.0#####################################################################
+##
+## modules hdf5/1.8.11
+##
+## hdf5/1.8.11  Written by Jorge Amaya
+##
+proc ModulesHelp { } {
+        global version modroot
+
+        puts stderr "hdf5/1.8.11 - sets the Environment for the HDF5 1.8.11 PARALLEL library"
+}
+
+module-whatis   "Sets the environment for the HDF5 1.8.11 parallel library"
+
+# for Tcl script use only
+set     topdir          /usr/local/hdf5/1.8.11
+set     version         1.8.11
+set     sys             x86_64
+
+setenv          HDF5_DIR            $topdir
+setenv          HDF5_ROOT           $topdir
+setenv          HDF5_HOME           $topdir
+prepend-path    PATH                $topdir/include
+prepend-path    PATH                $topdir/bin
+prepend-path    LD_LIBRARY_PATH     $topdir/lib
+```
+where we have included the definition of three environment variables, and we have added paths at the front of the `$PATH` and the `$LD_LIBRARY_PATH` variables. You can test new by loading the new moudle:
+
+```shell
+module load hdf5/1.8.11
+echo $PATH
+echo $LD_LIBRARY_PATH
+echo $HDF5_HOME
+```
+
+You can now copy this file and do the same for the H5hut library.
 
 # Compiling iPic3D
 
