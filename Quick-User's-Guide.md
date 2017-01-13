@@ -21,7 +21,7 @@ Using git:
 ```shell
 mkdir ~/Sources
 cd ~/Sources
-git checkout https://github.com/CmPA/iPic3D iPic3D-git
+git clone https://github.com/CmPA/iPic3D iPic3D-git
 ```
 
 where `~Sources` is the path where you want to install iPic3D, and `iPic3d-git` is the name that you want to give to the iPic3D directory.
