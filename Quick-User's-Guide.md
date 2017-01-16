@@ -94,7 +94,7 @@ cd hdf5-1.8.11
 Make sure to load the MPI module, it will be needed to compile the parallel options:
 
 ```shell
-module load mpi
+module load mpich
 ```
 where `mpi` is the correct module corresponding to your MPI library.
 
