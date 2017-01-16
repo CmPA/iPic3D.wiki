@@ -62,6 +62,14 @@ tar xvf mpich-3.2.tar.gz
 cd mpich-3.2
 ```
 
+Remember that in Mac OS X the downloading command, `wget`, does not exist. You can use:
+
+```shell
+curl "http://www.mpich.org/static/downloads/3.2/mpich-3.2.tar.gz" -o "mpich-3.2.tar.gz"
+```
+
+Or you can just download the sources using your web browser.
+
 Configure and compile MPICH with the following options:
 
 ```shell
