@@ -18,11 +18,11 @@ To work with the current version of iPic3D you need to install the following lib
 # Downloading iPic3D
 
 Using git:
-'''shell
+```shell
 mkdir ~/Sources
 cd ~/Sources
 git clone https://github.com/CmPA/iPic3D iPic3D-git
-'''
+```
 
 where `~Sources` is the path where you want to install iPic3D, and `iPic3d-git` is the name that you want to give to the iPic3D directory.
 
@@ -32,7 +32,7 @@ where `~Sources` is the path where you want to install iPic3D, and `iPic3d-git` 
 
 Download the sources from the [this webpage](*https://sourceforge.net/projects/modules/).
 
-'''shell
+```shell
 cd ~/Sources
 mv ~/Downloads/modules-3.2.10.tar.gz .
 tar xvf modules-3.2.10.tar.gz
@@ -40,7 +40,7 @@ cd modules-3.2.10
 ./configure
 make
 sudo make install
-'''
+```
 
 ## Compiling MPICH
 
@@ -55,11 +55,11 @@ cd mpich-3.2
 
 Configure and compile MPICH with the following options:
 
-'''shell
+```shell
 ./configure --prefix=/usr/local/mpich/3.2 --enable-shared --with-pm=hydra --disable-fortran
 make
 sudo make install
-'''
+```
 
 
 ## Compiling HDF5 1.8.11
