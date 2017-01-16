@@ -46,12 +46,12 @@ sudo make install
 
 Download the sources:
 
-'''shell
+```shell
 cd ~/Sources
 wget http://www.mpich.org/static/downloads/3.2/mpich-3.2.tar.gz
 tar xvf mpich-3.2.tar.gz
 cd mpich-3.2
-'''
+```
 
 Configure and compile MPICH with the following options:
 
