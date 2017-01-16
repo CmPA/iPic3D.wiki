@@ -42,6 +42,15 @@ make
 sudo make install
 ```
 
+If you are installing this software in a Mac OS X, make sure to install de XCode. The TCL library is hidden deep in this kit:
+
+```shell
+cd ~/Sources/modules-3.2.10
+./configure --with-tcl-lib=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.12.sdk/System/Library/Frameworks/Tcl.framework/ --with-tcl-inc=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.12.sdk/System/Library/Frameworks/Tcl.framework/Headers
+make
+sudo make install
+```
+
 ## Compiling MPICH
 
 Download the sources:
