@@ -101,7 +101,7 @@ where `mpi` is the correct module corresponding to your MPI library.
 Configure the source code to use the correct options:
 
 ```shell
-./configure --prefix=/usr/local/hdf5/1.8.11 --enable-parallel --enable-hl
+CC=mpicc CXX=mpic++ ./configure --prefix=/usr/local/hdf5/1.8.11 --enable-parallel --enable-hl
 make
 sudo make install
 ```
