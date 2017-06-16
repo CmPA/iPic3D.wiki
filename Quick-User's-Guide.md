@@ -107,6 +107,13 @@ sudo make install
 ```
 where `/usr/local/hdf5/1.8.11` is the installation path. This particular path requires root access. If you do not have root access you can still point the library to a path in your home. Make sure that the `lib` and `include` directories have been correctly installed in this path.
 
+If the previous command gives the error message `CC=mpicc unknown command`, it is very possible that you're using a csh or tcsh shell. Use instead the following command (include the parenthesis!):
+```shell
+(setend CC mpicc; setenv CXX mpic++; ./configure --prefix=/usr/local/hdf5/1.8.11 --enable-parallel --enable-hl)
+make
+sudo make install
+```
+
 Create a new Linux Module for your installation of HDF5 as shown in [the section bellow](#creating-the-linux-modules-for-the-compiled-libraries).
 
 ## Compiling H5hut
