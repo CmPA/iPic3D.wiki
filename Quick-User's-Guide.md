@@ -28,6 +28,40 @@ where `~Sources` is the path where you want to install iPic3D, and `iPic3d-git` 
 
 # Compiling the libraries
 
+## Purging your system
+
+The biggest issue installing iPic3D (and in general any other software) in Linux is having an untidy Linux environment. Linux is based on identify everything as a file. Your Linux environment tells the computer where those files are located:
+
+* So, for example, if you run the command `ls` the system looks into the directories listed in `$PATH` trying to find that command. The first time it finds it, it will run that particular command. So the order of the directories in the `$PATH` variable is important.
+
+* The second most important environment variable is `$LD_LIBRARY_PATH`, which is a list of the directories in which the system will look for a given software library. The order is again very important.
+
+* In addition to these two, additional variables can have an impact on the functioning of your system, and they depend on particular software. For example, the variable `PYTHONPATH` indicates to Python where to look for packages.
+
+These variables are set using two methods: with the `modules` package, or with your interpreter configuration file geenrally called `.bashrc` (some systems use other interpreters than bash, for example csh, tcsh, ksh, etc. Small differences can be observed among interpeters).
+
+We recommend to use modules as much as possible.
+
+Otherwhise, make sure that your `.bashrc` is clean and that all the variables are pointing to the directories that you intent to point to.
+
+If you make any modifications to your `.bashrc` file, the recommended procedure to re-read this file is:
+
+```shell
+cd ~/
+export PATH=""
+source ~/.bashrc
+env
+```
+In csh and tcsh this should read instead:
+```shell
+cd ~/
+setenv PATH ""
+source ~/.cshrc
+env
+```
+
+The last command, `env`, should give you an overview of all the variables defined in your environment. Make sure they point to the correct addresses.
+
 ## Compiling Linux modules
 
 Download the sources from the [this webpage](*https://sourceforge.net/projects/modules/).
