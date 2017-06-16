@@ -101,7 +101,7 @@ where `mpi` is the correct module corresponding to your MPI library.
 Configure the source code to use the correct options:
 
 ```shell
-CC=mpicc CXX=mpic++ ./configure --prefix=/usr/local/hdf5/1.8.11 --enable-parallel --enable-hl
+CC=mpicc CXX=mpic++ ./configure --prefix=/usr/local/hdf5/1.8.11 --enable-parallel --enable-hl --enable-shared --enable-static
 make
 sudo make install
 ```
@@ -109,7 +109,7 @@ where `/usr/local/hdf5/1.8.11` is the installation path. This particular path re
 
 If the previous command gives the error message `CC=mpicc unknown command`, it is very possible that you're using a csh or tcsh shell. Use instead the following command (include the parenthesis!):
 ```shell
-(setend CC mpicc; setenv CXX mpic++; ./configure --prefix=/usr/local/hdf5/1.8.11 --enable-parallel --enable-hl)
+(setend CC mpicc; setenv CXX mpic++; ./configure --prefix=/usr/local/hdf5/1.8.11 --enable-parallel --enable-hl --enable-hl --enable-shared)
 make
 sudo make install
 ```
