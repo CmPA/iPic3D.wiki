@@ -146,6 +146,11 @@ sudo make install
 CC=mpiicc CXX=mpiicpc ./configure --prefix=/usr/local/H5hut/1.99.12 --enable-parallel --enable-large-indices --with-hdf5=/usr/local/hdf5/1.8.11 --with-mpi=/path/to/mpi --enable-shared
 ```
 
+* Case 4: you tried case 3 but it gives you an error message saying that `CC=mpiicc unknown command`. In this case it is very possible that you're using a csh or tcsh shell. Use instead the following command (include the parenthesis!):
+```shell
+(setenv CC mpiicc; setenv CXX mpiicpc; ./configure --prefix=/usr/local/H5hut/1.99.12 --enable-parallel --enable-large-indices --with-hdf5=/usr/local/hdf5/1.8.11 --with-mpi=/path/to/mpi --enable-shared)
+```
+
 where all the paths mentioned must point to the correct paths in you system.
 
 # Creating the Linux modules for the compiled libraries
