@@ -49,12 +49,14 @@ If you make any modifications to your `.bashrc` file, the recommended procedure 
 ```shell
 cd ~/
 export PATH=""
+export PATH=/bin:/usr/bin
 source ~/.bashrc
 env
 ```
 In csh and tcsh this should read instead:
 ```shell
 cd ~/
+setenv PATH /bin:/usr/bin
 setenv PATH ""
 source ~/.cshrc
 env
