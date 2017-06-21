@@ -174,24 +174,24 @@ Configure and compile the library. We have observed three possible scenarios for
 
 * Case 1: all the libraries are correctly installed and the modules work flawlessly:
 ```shell
-./configure --prefix=/usr/local/H5hut/1.99.12 --enable-parallel --enable-large-indices --enable-shared
+./configure --prefix=/usr/local/H5hut/1.99.12 --enable-parallel --enable-large-indices --enable-shared --enable-static
 make
 sudo make install
 ```
 
 * Case 2: the hdf5 files detected by the configuration do not point to the right path. You can force the configuration to look for the correct path using:
 ```shell
-./configure --prefix=/usr/local/H5hut/1.99.12 --enable-parallel --enable-large-indices --with-hdf5=/usr/local/hdf5/1.8.11 --enable-shared
+./configure --prefix=/usr/local/H5hut/1.99.12 --enable-parallel --enable-large-indices --with-hdf5=/usr/local/hdf5/1.8.11 --enable-shared --enable-static
 ```
 
 * Case 3: the hdf5 files detected are wrong and the configuration does not detect the correct mpi library or gives and error related to the mpi compiler. You can force the configuration to use the correct mpi compilers:
 ```shell
-CC=mpiicc CXX=mpiicpc ./configure --prefix=/usr/local/H5hut/1.99.12 --enable-parallel --enable-large-indices --with-hdf5=/usr/local/hdf5/1.8.11 --with-mpi=/path/to/mpi --enable-shared
+CC=mpiicc CXX=mpiicpc ./configure --prefix=/usr/local/H5hut/1.99.12 --enable-parallel --enable-large-indices --with-hdf5=/usr/local/hdf5/1.8.11 --with-mpi=/path/to/mpi --enable-shared --enable-static
 ```
 
 * Case 4: you tried case 3 but it gives you an error message saying that `CC=mpiicc unknown command`. In this case it is very possible that you're using a csh or tcsh shell. Use instead the following command (include the parenthesis!):
 ```shell
-(setenv CC mpiicc; setenv CXX mpiicpc; ./configure --prefix=/usr/local/H5hut/1.99.12 --enable-parallel --enable-large-indices --with-hdf5=/usr/local/hdf5/1.8.11 --with-mpi=/path/to/mpi --enable-shared)
+(setenv CC mpiicc; setenv CXX mpiicpc; ./configure --prefix=/usr/local/H5hut/1.99.12 --enable-parallel --enable-large-indices --with-hdf5=/usr/local/hdf5/1.8.11 --with-mpi=/path/to/mpi --enable-shared --enable-static)
 ```
 
 where all the paths mentioned must point to the correct paths in you system.
