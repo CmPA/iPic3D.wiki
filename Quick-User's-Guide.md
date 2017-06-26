@@ -198,9 +198,31 @@ where all the paths mentioned must point to the correct paths in you system.
 
 ## Compiling PETSc
 
+Download and expand the source code from the PETSc website
+
+```shell
+cd ~/Sources
+wget http://ftp.mcs.anl.gov/pub/petsc/release-snapshots/petsc-lite-3.7.6.tar.gz
+tar xvf petsc-lite-3.7.6.tar.gz
+cd petsc-lite-3.7.6
+```
+
+The following commands will configure the code. This procedure may take a very long time, and if it fails at any given point, you need to re-make the complete configuration again. So at this point you must be patient and maybe grab a paper to read.
+
 ```shell
 ./configure --prefix=/usr/local/petsc/3.6.0-mpich --with-mpi-dir=/usr/local/mpich/3.2 --download-f2cblaslapack=1 --with-fc=0 --with-clib-autodetect=0 --with-cxxlib-autodetect=0 --with-x=0 --with-debugging=0
 ```
+
+This command downloads and compiles the BLAS and LAPACK libraries. For some weird reason this process fails in some systems, saying that you don't have access to the directory given in the ```--prefix``` flag. This happens when you're trying to install the library in a system directory. To avoid the issue, before configuring the library create the following directories:
+
+```shell
+mkdir -p /usr/local/petsc/3.6.0-mpich/lib
+mkdir -p /usr/local/petsc/3.6.0-mpich/include
+mkdir -p /usr/local/petsc/3.6.0-mpich/share
+mkdir -p /usr/local/petsc/3.6.0-mpich/bin
+```
+
+BLAS and LAPACK are in general available in most of the systems, so you might want to use them instead. In such case you must drop the ```--download-f2cblaslapack=1``` flag and use instead ```--with-blas=/path/to/blas/library --with-lapack=/path/to/lapack/library```.
 
 # Creating the Linux modules for the compiled libraries
 
