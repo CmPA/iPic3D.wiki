@@ -179,7 +179,7 @@ tar xvf H5hut-1.99.12.tar.bz2
 cd H5hut-1.99.12
 ```
 
-Configure and compile the library. We have observed three possible scenarios for this compilation:
+Configure and compile the library. We have observed four possible scenarios for this compilation:
 
 * Case 1: all the libraries are correctly installed and the modules work flawlessly:
 ```shell
