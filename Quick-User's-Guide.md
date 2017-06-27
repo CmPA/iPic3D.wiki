@@ -208,16 +208,16 @@ CC=mpiicc CXX=mpiicpc ./configure --prefix=/usr/local/H5hut/1.99.12 --enable-par
 ```
 This error comes because you're trying to link H5hut to a serial version of HDF5. This can happen for multiple reasons:
 
-a) you have a version of HDF5 installed in the system directories (```/usr/lib:/usr/lib64```). Solution: you can uninstall the system version, or you can pre-pend the HDF5 directory to the system paths, so it is picked up first before the system libraries (````export PATH=/usr/local/hdf5/1.8.11:/usr/local/hdf5/1.8.11/bin:/usr/local/hdf5/1.8.11/incude:$PATH```, and ```export LD_LIBRARY_PATH=/usr/local/hdf5/1.8.11/lib:/usr/local/hdf5/1.8.11/lib64:$LD_LIBRARY_PATH```) ,
-b) you gave the wrong directory to the ```--with-hdf5``` flag. Solution: relaunch the configuration using the correct path,
-c) you are pointing to the correct HDF5 directory but, for some reason the HDF5 compilation created the ```lib64``` directory instead of ```lib```. Solution, if the solution a) does not help, you can try forcing the compiler to detect the correct library path, by using the following configuration line:
+a. you have a version of HDF5 installed in the system directories (```/usr/lib:/usr/lib64```). Solution: you can uninstall the system version, or you can pre-pend the HDF5 directory to the system paths, so it is picked up first before the system libraries (````export PATH=/usr/local/hdf5/1.8.11:/usr/local/hdf5/1.8.11/bin:/usr/local/hdf5/1.8.11/incude:$PATH```, and ```export LD_LIBRARY_PATH=/usr/local/hdf5/1.8.11/lib:/usr/local/hdf5/1.8.11/lib64:$LD_LIBRARY_PATH```) ,
+b. you gave the wrong directory to the ```--with-hdf5``` flag. Solution: relaunch the configuration using the correct path,
+c. you are pointing to the correct HDF5 directory but, for some reason the HDF5 compilation created the ```lib64``` directory instead of ```lib```. Solution, if the solution a) does not help, you can try forcing the compiler to detect the correct library path, by using the following configuration line:
 
 ```shell
 LDFLAGS=-L/usr/local/hdf5/1.8.11/1.8.11/lib64 CC=mpiicc CXX=mpiicpc ./configure --prefix=/usr/local/H5hut/1.99.12 --enable-parallel --enable-large-indices --with-hdf5=/usr/local/hdf5/1.8.11 --with-mpi=/path/to/mpi --enable-shared --enable-static
 ```
 
 
-where all the paths mentioned must point to the correct paths in you system.
+All the paths mentioned above must point to the correct paths in your system.
 
 ## Compiling PETSc
 
