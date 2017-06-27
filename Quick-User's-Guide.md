@@ -208,7 +208,7 @@ CC=mpiicc CXX=mpiicpc ./configure --prefix=/usr/local/H5hut/1.99.12 --enable-par
 ```
 This error comes because you're trying to link H5hut to a serial version of HDF5. This can happen for multiple reasons:
 
-1. you have a version of HDF5 installed in the system directories (```/usr/lib:/usr/lib64```). Solution: you can uninstall the system version, or you can pre-pend the HDF5 directory to the system paths, so it is picked up first before the system libraries (````export PATH=/usr/local/hdf5/1.8.11:/usr/local/hdf5/1.8.11/bin:/usr/local/hdf5/1.8.11/incude:$PATH```, and ```export LD_LIBRARY_PATH=/usr/local/hdf5/1.8.11/lib:/usr/local/hdf5/1.8.11/lib64:$LD_LIBRARY_PATH```) ,
+1. you have a version of HDF5 installed in the system directories (```/usr/lib:/usr/lib64```). Solution: you can uninstall the system version, or you can pre-pend the HDF5 directory to the system paths, so it is picked up first before the system libraries (```export PATH=/usr/local/hdf5/1.8.11:/usr/local/hdf5/1.8.11/bin:/usr/local/hdf5/1.8.11/incude:$PATH```, and ```export LD_LIBRARY_PATH=/usr/local/hdf5/1.8.11/lib:/usr/local/hdf5/1.8.11/lib64:$LD_LIBRARY_PATH```) ,
 2. you gave the wrong directory to the ```--with-hdf5``` flag. Solution: relaunch the configuration using the correct path,
 3. you are pointing to the correct HDF5 directory but, for some reason the HDF5 compilation created the ```lib64``` directory instead of ```lib```. Solution, if the solution 1 does not help, you can try forcing the compiler to detect the correct library path, by using the following configuration line:
 
