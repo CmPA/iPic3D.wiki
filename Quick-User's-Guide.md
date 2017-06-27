@@ -137,7 +137,7 @@ where `mpi` is the correct module corresponding to your MPI library.
 Configure the source code to use the correct options:
 
 ```shell
-CC=mpicc CXX=mpic++ ./configure --prefix=/usr/local/hdf5/1.8.11 --enable-parallel --enable-hl --enable-shared --enable-static
+CC=mpicc CXX=mpicxx ./configure --prefix=/usr/local/hdf5/1.8.11 --enable-parallel --enable-hl --enable-shared --enable-static
 make
 sudo make install
 ```
@@ -145,7 +145,7 @@ where `/usr/local/hdf5/1.8.11` is the installation path. This particular path re
 
 If the previous command gives the error message `CC=mpicc unknown command`, it is very possible that you're using a csh or tcsh shell. Use instead the following command (include the parenthesis!):
 ```shell
-(setend CC mpicc; setenv CXX mpic++; ./configure --prefix=/usr/local/hdf5/1.8.11 --enable-parallel --enable-hl --enable-shared --enable-static)
+(setenv CC mpicc; setenv CXX mpicxx; ./configure --prefix=/usr/local/hdf5/1.8.11 --enable-parallel --enable-hl --enable-shared --enable-static)
 make
 sudo make install
 ```
@@ -160,6 +160,13 @@ Load the HDF5 module and the MPI library:
 module load hdf5 mpi
 ```
 where `hdf5` and `mpi` are the names of the module files in your system.
+
+If you are not using modules, please remember to keep you system paths clean and remember to add the following lines to your ```.bashrc``` file:
+
+```shell
+export PATH=/usr/local/hdf5/1.8.11:/usr/local/hdf5/1.8.11/bin:/usr/local/hdf5/1.8.11/incude:$PATH
+export LD_LIBRARY_PATH=/usr/local/hdf5/1.8.11/lib:/usr/local/hdf5/1.8.11/lib64:$LD_LIBRARY_PATH
+```
 
 The source code of H5hut is included in the iPic3D `external` directory. Extract the file:
 
@@ -179,7 +186,7 @@ make
 sudo make install
 ```
 
-* Case 2: the hdf5 files detected by the configuration do not point to the right path. You can force the configuration to look for the correct path using:
+* Case 2: the hdf5 files detected by the configuration do not point to the right path. You can check this visually inspecting the last lines of the output after the configuration line, or the ```config.log``` file. You can force the configuration to look for the correct path using:
 ```shell
 ./configure --prefix=/usr/local/H5hut/1.99.12 --enable-parallel --enable-large-indices --with-hdf5=/usr/local/hdf5/1.8.11 --enable-shared --enable-static
 ```
@@ -193,6 +200,22 @@ CC=mpiicc CXX=mpiicpc ./configure --prefix=/usr/local/H5hut/1.99.12 --enable-par
 ```shell
 (setenv CC mpiicc; setenv CXX mpiicpc; ./configure --prefix=/usr/local/H5hut/1.99.12 --enable-parallel --enable-large-indices --with-hdf5=/usr/local/hdf5/1.8.11 --with-mpi=/path/to/mpi --enable-shared --enable-static)
 ```
+
+* Case 5: you have an error during the compilation in which some of the lines read:
+```shell
+/home/myuser/H5hut-1.99.12/src/h5core/h5_hdf5_private.h:952: undefined reference to `H5Pset_dxpl_mpio'
+/home/myuser/H5hut-1.99.12/src/h5core/h5_hdf5_private.h:937: undefined reference to `H5Pset_fapl_mpiposix' 
+```
+This error comes because you're trying to link H5hut to a serial version of HDF5. This can happen for multiple reasons:
+
+a) you have a version of HDF5 installed in the system directories (```/usr/lib:/usr/lib64```). Solution: you can uninstall the system version, or you can pre-pend the HDF5 directory to the system paths, so it is picked up first before the system libraries (````export PATH=/usr/local/hdf5/1.8.11:/usr/local/hdf5/1.8.11/bin:/usr/local/hdf5/1.8.11/incude:$PATH```, and ```export LD_LIBRARY_PATH=/usr/local/hdf5/1.8.11/lib:/usr/local/hdf5/1.8.11/lib64:$LD_LIBRARY_PATH```) ,
+b) you gave the wrong directory to the ```--with-hdf5``` flag. Solution: relaunch the configuration using the correct path,
+c) you are pointing to the correct HDF5 directory but, for some reason the HDF5 compilation created the ```lib64``` directory instead of ```lib```. Solution, if the solution a) does not help, you can try forcing the compiler to detect the correct library path, by using the following configuration line:
+
+```shell
+LDFLAGS=-L/usr/local/hdf5/1.8.11/1.8.11/lib64 CC=mpiicc CXX=mpiicpc ./configure --prefix=/usr/local/H5hut/1.99.12 --enable-parallel --enable-large-indices --with-hdf5=/usr/local/hdf5/1.8.11 --with-mpi=/path/to/mpi --enable-shared --enable-static
+```
+
 
 where all the paths mentioned must point to the correct paths in you system.
 
