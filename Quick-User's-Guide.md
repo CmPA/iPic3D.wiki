@@ -150,6 +150,8 @@ make
 sudo make install
 ```
 
+Remember that if you are using Intel compilers and Intel MPI (IMPI), the compiler is `CC=mpiicc` and `CXX=mpiicpc`.
+
 Create a new Linux Module for your installation of HDF5 as shown in [the section bellow](#creating-the-linux-modules-for-the-compiled-libraries).
 
 ## Compiling H5hut
@@ -161,7 +163,7 @@ module load hdf5 mpi
 ```
 where `hdf5` and `mpi` are the names of the module files in your system.
 
-If you are not using modules, please remember to keep you system paths clean and remember to add the following lines to your ```.bashrc``` file:
+If you are not using modules, please remember to keep you system paths clean and remember to add the following lines to your `.bashrc` file:
 
 ```shell
 export PATH=/usr/local/hdf5/1.8.11:/usr/local/hdf5/1.8.11/bin:/usr/local/hdf5/1.8.11/incude:$PATH
@@ -186,19 +188,19 @@ make
 sudo make install
 ```
 
-* Case 2: the hdf5 files detected by the configuration do not point to the right path. You can check this visually inspecting the last lines of the output after the configuration line, or the ```config.log``` file. You can force the configuration to look for the correct path using:
+* Case 2: the hdf5 files detected by the configuration do not point to the right path. You can check this visually inspecting the last lines of the output after the configuration line, or the `config.log` file. You can force the configuration to look for the correct path using:
 ```shell
 ./configure --prefix=/usr/local/H5hut/1.99.12 --enable-parallel --enable-large-indices --with-hdf5=/usr/local/hdf5/1.8.11 --enable-shared --enable-static
 ```
 
 * Case 3: the hdf5 files detected are wrong and the configuration does not detect the correct mpi library or gives and error related to the mpi compiler. You can force the configuration to use the correct mpi compilers:
 ```shell
-CC=mpiicc CXX=mpiicpc ./configure --prefix=/usr/local/H5hut/1.99.12 --enable-parallel --enable-large-indices --with-hdf5=/usr/local/hdf5/1.8.11 --with-mpi=/path/to/mpi --enable-shared --enable-static
+CC=mpicc CXX=mpicxx ./configure --prefix=/usr/local/H5hut/1.99.12 --enable-parallel --enable-large-indices --with-hdf5=/usr/local/hdf5/1.8.11 --with-mpi=/path/to/mpi --enable-shared --enable-static
 ```
 
-* Case 4: you tried case 3 but it gives you an error message saying that `CC=mpiicc unknown command`. In this case it is very possible that you're using a csh or tcsh shell. Use instead the following command (include the parenthesis!):
+* Case 4: you tried case 3 but it gives you an error message saying that `CC=mpicc unknown command`. In this case it is very possible that you're using a csh or tcsh shell. Use instead the following command (include the parenthesis!):
 ```shell
-(setenv CC mpiicc; setenv CXX mpiicpc; ./configure --prefix=/usr/local/H5hut/1.99.12 --enable-parallel --enable-large-indices --with-hdf5=/usr/local/hdf5/1.8.11 --with-mpi=/path/to/mpi --enable-shared --enable-static)
+(setenv CC mpicc; setenv CXX mpicxx; ./configure --prefix=/usr/local/H5hut/1.99.12 --enable-parallel --enable-large-indices --with-hdf5=/usr/local/hdf5/1.8.11 --with-mpi=/path/to/mpi --enable-shared --enable-static)
 ```
 
 * Case 5: you have an error during the compilation in which some of the lines read:
@@ -208,12 +210,12 @@ CC=mpiicc CXX=mpiicpc ./configure --prefix=/usr/local/H5hut/1.99.12 --enable-par
 ```
 This error comes because you're trying to link H5hut to a serial version of HDF5. This can happen for multiple reasons:
 
-1. you have a version of HDF5 installed in the system directories (```/usr/lib:/usr/lib64```). Solution: you can uninstall the system version, or you can pre-pend the HDF5 directory to the system paths, so it is picked up first before the system libraries (```export PATH=/usr/local/hdf5/1.8.11:/usr/local/hdf5/1.8.11/bin:/usr/local/hdf5/1.8.11/incude:$PATH```, and ```export LD_LIBRARY_PATH=/usr/local/hdf5/1.8.11/lib:/usr/local/hdf5/1.8.11/lib64:$LD_LIBRARY_PATH```) ,
-2. you gave the wrong directory to the ```--with-hdf5``` flag. Solution: relaunch the configuration using the correct path,
-3. you are pointing to the correct HDF5 directory but, for some reason the HDF5 compilation created the ```lib64``` directory instead of ```lib```. Solution, if the solution 1 does not help, you can try forcing the compiler to detect the correct library path, by using the following configuration line:
+1. you have a version of HDF5 installed in the system directories (`/usr/lib:/usr/lib64`). Solution: you can uninstall the system version, or you can pre-pend the HDF5 directory to the system paths, so it is picked up first before the system libraries (`export PATH=/usr/local/hdf5/1.8.11:/usr/local/hdf5/1.8.11/bin:/usr/local/hdf5/1.8.11/incude:$PATH`, and `export LD_LIBRARY_PATH=/usr/local/hdf5/1.8.11/lib:/usr/local/hdf5/1.8.11/lib64:$LD_LIBRARY_PATH`) ,
+2. you gave the wrong directory to the `--with-hdf5` flag. Solution: relaunch the configuration using the correct path,
+3. you are pointing to the correct HDF5 directory but, for some reason the HDF5 compilation created the `lib64` directory instead of `lib`. Solution: if the solution 1 does not help, you can try forcing the compiler to detect the correct library path, by using the following configuration line:
 
 ```shell
-LDFLAGS=-L/usr/local/hdf5/1.8.11/1.8.11/lib64 CC=mpiicc CXX=mpiicpc ./configure --prefix=/usr/local/H5hut/1.99.12 --enable-parallel --enable-large-indices --with-hdf5=/usr/local/hdf5/1.8.11 --with-mpi=/path/to/mpi --enable-shared --enable-static
+LDFLAGS=-L/usr/local/hdf5/1.8.11/lib64 CC=mpicc CXX=mpicxx ./configure --prefix=/usr/local/H5hut/1.99.12 --enable-parallel --enable-large-indices --with-hdf5=/usr/local/hdf5/1.8.11 --with-mpi=/path/to/mpi --enable-shared --enable-static
 ```
 
 
@@ -236,7 +238,7 @@ The following commands will configure the code. This procedure may take a very l
 ./configure --prefix=/usr/local/petsc/3.6.0-mpich --with-mpi-dir=/usr/local/mpich/3.2 --download-f2cblaslapack=1 --with-fc=0 --with-clib-autodetect=0 --with-cxxlib-autodetect=0 --with-x=0 --with-debugging=0
 ```
 
-This command downloads and compiles the BLAS and LAPACK libraries. For some weird reason this process fails in some systems, saying that you don't have access to the directory given in the ```--prefix``` flag. This happens when you're trying to install the library in a system directory. To avoid the issue, before configuring the library create the following directories:
+This command downloads and compiles the BLAS and LAPACK libraries. For some weird reason this process fails in some systems, saying that you don't have access to the directory given in the `--prefix` flag. This happens when you're trying to install the library in a system directory. To avoid the issue, before configuring the library create the following directories:
 
 ```shell
 mkdir -p /usr/local/petsc/3.6.0-mpich/lib
@@ -245,7 +247,7 @@ mkdir -p /usr/local/petsc/3.6.0-mpich/share
 mkdir -p /usr/local/petsc/3.6.0-mpich/bin
 ```
 
-BLAS and LAPACK are in general available in most of the systems, so you might want to use them instead. In such case you must drop the ```--download-f2cblaslapack=1``` flag and use instead ```--with-blas=/path/to/blas/library --with-lapack=/path/to/lapack/library```.
+BLAS and LAPACK are in general available in most of the systems, so you might want to use them instead. In such case you must drop the `--download-f2cblaslapack=1` flag and use instead `--with-blas=/path/to/blas/library --with-lapack=/path/to/lapack/library`.
 
 # Creating the Linux modules for the compiled libraries
 
