@@ -152,6 +152,8 @@ sudo make install
 
 Remember that if you are using Intel compilers and Intel MPI (IMPI), the compiler is `CC=mpiicc` and `CXX=mpiicpc`.
 
+*Mac OS X Warning*: for some versions of the Xcode C compiler (clang) this configuration/compilation may fail because of an outdated compiler. Check carefully that the static and dynamic libraries have been correctly compiled. You might want to try the following option in the compilation line, after the `CC` and `CXX` options: `CFLAGS=“-std=c99”`. 
+
 Create a new Linux Module for your installation of HDF5 as shown in [the section bellow](#creating-the-linux-modules-for-the-compiled-libraries).
 
 ## Compiling H5hut
