@@ -385,3 +385,6 @@ cmake -DCMAKE_CXX_FLAGS='-DMPICH_IGNORE_CXX_SEEK -DMPICH_SKIP_MPICXX' ..
   **Diagnostic:** there is a library incompatibility or missing path in the system.
 
   _Solution_: check that you're pointing to the correct paths, and check that your environment variables, including `$LD_LIBRARY_PATH`, are pointing to the correct paths in the system
+
+
+# Compilation on SuperMUC
