@@ -115,11 +115,11 @@ sudo make install
 ```
 
 
-## Compiling HDF5 1.8.11 (1.10.7 for newer iPic3D versions)
+## Compiling HDF5 1.8.11 (1.10.6 for newer iPic3D versions)
 
 For compatibility reasons with the library H5hut, we are forced to use the version 1.8.11 of HDF5 (we are planning to get rid of H5hut in the near future!). Many systems do not propose this library, but it can be installed very easily.
 
-ATTENTION: For new code versions and in particular for the branch Coils, the newer library version 1.10.7 is needed.
+ATTENTION: For new code versions and in particular for the branch Coils, the newer library version 1.10.6 is needed.
 
 Download HDF5 version 1.8.11 to your home system:
 
@@ -182,6 +182,8 @@ cp ~/Sources/iPic3D-git/external/H5hut-1.99.12.tar.bz2 .
 tar xvf H5hut-1.99.12.tar.bz2
 cd H5hut-1.99.12
 ```
+
+ATTENTION: For new code versions and in particular for the branch Coils, the newer library version 2.0.0rc3 is needed. It can be obtained from: https://gitlab.psi.ch/H5hut/src/-/wikis/Installation/Download
 
 Configure and compile the library. We have observed four possible scenarios for this compilation:
 
