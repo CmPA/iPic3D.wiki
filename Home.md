@@ -1,4 +1,3 @@
-Welcome to the iPic3D wiki!
 
 ![iPic3D Logo](https://github.com/CmPA/iPic3D/blob/Coils/ipic3d-logo.png)
 
