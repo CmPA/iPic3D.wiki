@@ -12,5 +12,6 @@ Please complete the following steps:
 ![](https://github.com/CmPA/iPic3D/blob/Coils/figures/by004000.png)
 ![](https://github.com/CmPA/iPic3D/blob/Coils/figures/bz004000.png)
 
-* For quantitative comparison the conserved quantities at cycle 2000 are: 2000    0.000347283019918558    0.0107119806762357      5.39248647163386e-09    0.000267823377678753    7.94542497533339e-05
+* For quantitative comparison the conserved quantities at cycle 2000 are: 
+`2000    0.000347283019918558    0.0107119806762357      5.39248647163386e-09    0.000267823377678753    7.94542497533339e-05`
 
