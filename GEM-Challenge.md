@@ -9,8 +9,10 @@ Please complete the following steps:
 * Check then the output fields. These are saved in a file called DoubleHarris-Field_######.h5 (where ###### is the cycle saved). You can open this hdf5 file with any software you like (e.g. HDFview, [[https://www.hdfgroup.org/downloads/hdfview/]]).
 * To visualise the output you can use any software capable of reading hdf5 (e.g Matlab, python, paraview, YT). We provide an example python script called **Cutay.py** (in the directory _postprocessing_tools/python_) as an example to follow.
 * Here are two examples of the output at cycle 4000 when reconnection is well underway. The vertical component of the magnetic field By forms two strong bipolar structures at the two sides of the reconnection sites. The out of plane magnetic field forms the famous quadrupolar magnetic field signature of the Hall effect, the main discovery coming out of the GEM challenge. Superimposed reported are the contour lines of the  out of plane component of the vector potential indicating the formation of magnetic islands. The results are reproduced for qualitative comparison.  
-![](https://github.com/CmPA/iPic3D/blob/Coils/figures/by004000.png)
-![](https://github.com/CmPA/iPic3D/blob/Coils/figures/bz004000.png)
+
+[Plot of By](https://github.com/CmPA/iPic3D/blob/Coils/figures/by004000.png)
+[Plot of Bz](https://github.com/CmPA/iPic3D/blob/Coils/figures/bz004000.png)
+
 
 * For quantitative comparison the conserved quantities at cycle 2000 are: 
 `2000    0.000347283019918558    0.0107119806762357      5.39248647163386e-09    0.000267823377678753    7.94542497533339e-05`
