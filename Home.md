@@ -1,5 +1,7 @@
 Welcome to the iPic3D wiki!
 
+![iPic3D Logo](https://github.com/CmPA/iPic3D/blob/Coils/ipic3d-logo.png)
+
 ###  Installation and Running:
 
 Please refer to the [quick user's guide to iPic3D](wiki/Quick-User's-Guide).
