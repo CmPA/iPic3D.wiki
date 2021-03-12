@@ -1,6 +1,6 @@
 Welcome to the iPic3D wiki!
 
-# Installation and Running:
+###  Installation and Running:
 
 Please refer to the [quick user's guide to iPic3D](wiki/Quick-User's-Guide).
 
