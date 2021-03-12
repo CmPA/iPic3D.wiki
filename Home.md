@@ -8,6 +8,7 @@ If you're new to GitHub, and want to contribute to this project, here you can fi
 
 
 ###First steps with iPic3D: 
+
 We recommend first time users to complete the [[GEM Challenge]] (an implementation of the famous simulation challenge that changed the history of reconnection: Birn, J., et al. "Geospace Environmental Modeling (GEM) magnetic reconnection challenge." Journal of Geophysical Research: Space Physics 106.A3 (2001): 3715-3719.
 
 ###  Methods behind iPic3D:
