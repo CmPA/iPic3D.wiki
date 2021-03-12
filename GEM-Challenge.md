@@ -7,5 +7,5 @@ Please complete the following steps:
 * As the code runs it saves the data every 100 cycles (you can change this frequency in the input file). You can already monitor the output as it is created. _Do not open a file while it is being created by the code._ 
 * You can check the file **ConservedQuantities.txt** in the directory data where some key integral quantities are saved (e.g. energy, momentum, charge)
 * Check then the output fields. These are saved in a file called DoubleHarris-Field_######.h5 (where ###### is the cycle saved). You can open this hdf5 file with any software you like (e.g. HDFview, [[https://www.hdfgroup.org/downloads/hdfview/]]).
-* To visualise the output you can use any software capable of reading hdf5 (e.g Matlab, python, preview, YT). We provide an example python script called **Cutay.py** (in the directory **postprocessing_tools/python**) as an example to follow.
+* To visualise the output you can use any software capable of reading hdf5 (e.g Matlab, python, paraview, YT). We provide an example python script called **Cutay.py** (in the directory **postprocessing_tools/python**) as an example to follow.
 
