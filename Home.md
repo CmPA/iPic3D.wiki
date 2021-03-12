@@ -6,4 +6,4 @@ If you're new to GitHub, and want to contribute to this project, here you can fi
 
 Description of the Particle in cell model given at the [[School in Les Houches]] on May 2016.
 
-First steps with iPic3D: complete the [GEM Challenge] (an implementation of the famous simulation challenge that changed the history of reconnection: Birn, J., et al. "Geospace Environmental Modeling (GEM) magnetic reconnection challenge." Journal of Geophysical Research: Space Physics 106.A3 (2001): 3715-3719.
+First steps with iPic3D: complete the [[GEM Challenge]] (an implementation of the famous simulation challenge that changed the history of reconnection: Birn, J., et al. "Geospace Environmental Modeling (GEM) magnetic reconnection challenge." Journal of Geophysical Research: Space Physics 106.A3 (2001): 3715-3719.
