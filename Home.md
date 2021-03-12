@@ -1,5 +1,5 @@
 
-![iPic3D Logo](https://github.com/CmPA/iPic3D/blob/Coils/ipic3d-logo.png)
+![iPic3D Logo](https://github.com/CmPA/iPic3D/blob/Coils/figures/ipic3d-logo.png)
 
 ###  Installation and Running:
 
