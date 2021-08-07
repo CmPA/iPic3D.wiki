@@ -115,7 +115,7 @@ sudo make install
 ```
 
 
-## Compiling HDF5 1.8.11 (1.10.6 for newer iPic3D versions)
+## Compiling HDF5 1.8.11 (Use 1.10.7 for newer iPic3D versions e.g. Coils branch)
 
 For compatibility reasons with the library H5hut, we are forced to use the version 1.8.11 of HDF5 (we are planning to get rid of H5hut in the near future!). Many systems do not propose this library, but it can be installed very easily.
 
@@ -392,3 +392,19 @@ cmake -DCMAKE_CXX_FLAGS='-DMPICH_IGNORE_CXX_SEEK -DMPICH_SKIP_MPICXX' ..
 
 
 # Compilation on SuperMUC
+
+# Libraries using brew on MAC
+* Install Xcode form Apple Store
+
+*Install brew:
+/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+
+*Install cmake, openmpi and petsc:
+
+brew install cmake
+
+brew install openmpi
+
+brew install petsc 
+
+* Unfortunately for compatibility with H5HUT you need to install your own version of hdf5 1.10.7 following hte instructions above. The brew provided version of hdf5 or hdf5-mpi is not compatible with H5HUT.  
