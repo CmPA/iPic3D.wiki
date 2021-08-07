@@ -392,12 +392,15 @@ cmake -DCMAKE_CXX_FLAGS='-DMPICH_IGNORE_CXX_SEEK -DMPICH_SKIP_MPICXX' ..
 
 
 # Compilation on SuperMUC
+TBD
 
 # Libraries using brew on MAC
 * Install Xcode form Apple Store
 
 * Install brew:
+```shell
 /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+```
 
 * Install cmake, openmpi and petsc:
 
