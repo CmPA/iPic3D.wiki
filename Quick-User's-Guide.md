@@ -396,15 +396,17 @@ cmake -DCMAKE_CXX_FLAGS='-DMPICH_IGNORE_CXX_SEEK -DMPICH_SKIP_MPICXX' ..
 # Libraries using brew on MAC
 * Install Xcode form Apple Store
 
-*Install brew:
+* Install brew:
 /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 
-*Install cmake, openmpi and petsc:
+* Install cmake, openmpi and petsc:
 
+```shell
 brew install cmake
 
 brew install openmpi
 
 brew install petsc 
+```
 
 * Unfortunately for compatibility with H5HUT you need to install your own version of hdf5 1.10.7 following hte instructions above. The brew provided version of hdf5 or hdf5-mpi is not compatible with H5HUT.  
