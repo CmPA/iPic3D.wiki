@@ -1,6 +1,6 @@
 # Description of iPic3D
 
-* Markidis, Stefano, and Giovanni Lapenta. "Multi-scale simulations of plasma with iPIC3D." Mathematics and Computers in Simulation 80.7 (2010): 1509-1519.
+* Markidis, Stefano, Giovanni Lapenta and Rizwan-uddin. "Multi-scale simulations of plasma with iPIC3D." Mathematics and Computers in Simulation 80.7 (2010): 1509-1519.
 https://doi.org/10.1016/j.matcom.2009.08.038
 
 # Background references on implicit particle in cell 
