@@ -1,3 +1,8 @@
+# Description of iPic3D
+
+* Markidis, Stefano, and Giovanni Lapenta. "Multi-scale simulations of plasma with iPIC3D." Mathematics and Computers in Simulation 80.7 (2010): 1509-1519.
+https://doi.org/10.1016/j.matcom.2009.08.038
+
 # Background references on implicit particle in cell 
 
 * Lapenta, Giovanni. "Particle simulations of space weather." Journal of Computational Physics 231.3 (2012): 795-821.
@@ -8,9 +13,6 @@ IOP PUBLISHING LTD
 PLASMA MODELING: METHODS AND APPLICATIONS; 2016; pp. - DOI: 10.1088/978-0-7503-1200-4ch4
 
 * Lapenta, Giovanni. "Kinetic plasma simulation: Particle in cell method." XII Carolus Magnus Summer School on Plasma and Fusion Energy Physics (2015): 76-85. https://juser.fz-juelich.de/record/283633/files/Lapenta_KT-2.pdf
-
-* Markidis, Stefano, and Giovanni Lapenta. "Multi-scale simulations of plasma with iPIC3D." Mathematics and Computers in Simulation 80.7 (2010): 1509-1519.
-https://doi.org/10.1016/j.matcom.2009.08.038
 
 * Lapenta, Giovanni, J. U. Brackbill, and Paolo Ricci. "Kinetic approach to microscopic-macroscopic coupling in space and laboratory plasmas." Physics of plasmas 13.5 (2006): 055904.
 https://doi.org/10.1063/1.2173623
