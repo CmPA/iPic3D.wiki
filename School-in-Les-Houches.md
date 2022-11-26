@@ -5,5 +5,5 @@ References on iPic3D:
 
 
 Lapenta gave a series of Lectures on the particle in cell method and the iPic3D code at the School: 
-* [School in Les Houches](http://comp-phys-2016.sciencesconf.org/resource/page/id/3.)
+* [School in Les Houches](https://comp-phys-2016.sciencesconf.org)
 * Notes of the lectures are available at: [Notes of the lectures  in Les Houches](https://github.com/CmPA/iPic3D/blob/master/Documentation/Lapenta-LesHouches.pdf)
