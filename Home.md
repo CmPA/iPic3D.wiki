@@ -14,9 +14,9 @@ We recommend first time users to complete the [[GEM Challenge]] (an implementati
 
 ###  Methods behind iPic3D:
 If you are interested in the methods used by iPic3D, a description of the Particle in Cell method and of the methods used in iPic3D was presented at the [[School in Les Houches]] on May 2016.
-
+h5Xfms
 ### Visualisation of iPic3D output:
 The code saves the output in two ways:
-1. **WriteMethod = default** saves the data for each processor in hdf5 files. The directory postprocessing_tools has tools to combine them and convert them to other formats
-2. **WriteMethod = h5hut** combines and saves the data of all processors to a single hdf5 file (one for the fields and one for the particles). 
+1. **WriteMethod = default** saves the data for each processor in hdf5 files. The directory postprocessing_tools has tools to combine them and convert them to other formats.
+2. **WriteMethod = h5hut** combines and saves the data of all processors to a single hdf5 file (one for the fields and one for the particles). The hdf5 file can then be visualised with any software that reads hdf5. For preview, a wrapper file is needed to provide the grid information. The directory postprocessing_tools/c++/Xdmf has a C++ code that can be compiled (with cmake) and produces a wrapper xdmi file that allows preview to obtain the needed geometric and file information. The h5Xdmf code needs an input file that gives the needed geometric information, an example is provided in the folder. After compiling the h5Xdmf code, run it as:`h5Xdmf h5Xdmf_input_file.inp`
 
